@@ -56,6 +56,9 @@ all_books_tidy <- all_books |>
 
 smart_stopwords <- get_stopwords(source = "smart")
 bing <- get_sentiments(lexicon = "bing")
+
+
+write_csv(all_books_tidy, "all_books_tidy.csv")
 ```
 
 ## Themes and Common Words
@@ -86,6 +89,9 @@ all_books_tidy |>
        title = "Most Common Words in The Odyssey by Translator", 
        fill = "Translator")
 ```
+Caption : Common words in The Odyssey by Translator. This graph is a column graph showing the number of occurences of common words in the odyssey, and is filled/colored based on the translator. The least common word is "soul", with about 150 occurences in the Pope translation, and the most common is "Ulysses", with over 1000 occurences between both translations (about 250 for Pope and 8-0 for Butler). This graph demonstrates the differences in focus of the two translations; Butler focuses on humans and the worldy, while Pope looks more at the otherworldly and poetic themes.
+
+
 
 Looking at the top 10 most common words in The Odyssey from each translation, we find that Butler appears to focus more on the people found in The Odyssey, as three of the top ten words from the Butler translation were "Ulysses" (another way of writing Odysseus), "suitors", and "Telemachus" (Odysseus' son). However, the Pope translation appears to put more emphasis on the poetic elements and themes of The Odyssey, with the top ten words from his translation including "heaven", "care", and "soul". Thus we can already see a marked difference between Pope and Butler's translations. 
 
@@ -233,4 +239,4 @@ We can see that Circe appears much more in the Butler translation, and that she 
 
 ## Conclusion
 
-Overall, we can see that there are a significant number of differences between translations of the Odyssey, from the appearance and description of themes to the sentiment portrayed throughout the text. So the translation of a text can play a pivotal role in how we percieve and understand a text, and in the messages we take away from it.
+Overall, we can see that there are a significant number of differences between translations of the Odyssey, from the appearance and description of themes to the sentiment portrayed throughout the text. So the translation of a text can play a pivotal role in how we perceive and understand a text, and in the messages we take away from it.
