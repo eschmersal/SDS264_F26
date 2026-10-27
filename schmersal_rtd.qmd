@@ -166,10 +166,6 @@ wrap_plots(more_plots) & theme_bw()
 
 ```
 
-::: footer
-Learn more: [Executable Code](https://quarto.org/docs/presentations/revealjs/#executable-code)
-:::
-
 ## Adding Labels 
 
 - Add labels to your patchwork plot with plot_annotation()
@@ -187,6 +183,15 @@ Learn more: [Executable Code](https://quarto.org/docs/presentations/revealjs/#ex
 plot_4 + inset_element(plot_1, left = 0.5, bottom = 0.7, right = 1, top = 1)
 ```
 
+
+## Manually Asjust Layout
+- Use plot_layout() to manually set the number of columns and height/width of graphs
+
+```{r}
+plot_1 + plot_2 + (plot_3 | plot_4) + plot_layout(ncol = 2, heights = c(2,1)) 
+```
+
+
 ## Nesting and Combining Operations
 - Combinations of operations can patch together more complicated layouts 
 ```r
@@ -198,13 +203,6 @@ plot_4 + inset_element(plot_1, left = 0.5, bottom = 0.7, right = 1, top = 1)
   plot_2 + 
     plot_3
 }) / plot_4
-```
-
-## Here's more executable code: Example 5
-- Use plot_layout() to manually set the number of columns and height/width of graphs
-
-```{r}
-plot_1 + plot_2 + (plot_3 | plot_4) + plot_layout(ncol = 2, heights = c(2,1)) 
 ```
 
 
