@@ -1,0 +1,235 @@
+---
+title: "R Tip of the Day"
+subtitle: "patchwork"
+author: "Emily Schmersal"
+date: "October 27, 2026"
+format:
+  revealjs: 
+    transition: fade
+    slide-number: true
+    chalkboard: 
+      buttons: true
+    preview-links: auto
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r}
+library(tidyverse)
+library(patchwork)
+library(ggplot2)
+```
+
+
+## {auto-animate=true}
+
+::: {style="margin-top: 100px;"}
+An intro to patchwork
+:::
+
+## {auto-animate=true}
+
+::: {style="margin-top: 200px; font-size: 2.5em; color: pink;"}
+An intro to patchwork
+:::
+
+## Code with patchwork {auto-animate="true"}
+
+``` {.r code-line-numbers="13|15"}
+plot_1 <- penguins |>
+  ggplot(aes(x = species,  fill = island)) + 
+  geom_bar() 
+  
+plot_2 <- penguins |> 
+  ggplot(aes(x = bill_len, y = flipper_len)) + 
+  geom_point()
+  
+plot_3 <- penguins |> 
+  ggplot(aes(x = sex, y = body_mass)) + 
+  geom_boxplot()
+
+plot_1 + plot_2
+
+(plot_1 + plot_2) / plot_3
+```
+
+## Code with patchwork 
+
+``` {.r code-line-numbers="10"}
+plot_1 + plot_2
+```
+```{r}
+plot_1 <- penguins |>
+  ggplot(aes(x = island,  fill = species)) + 
+  geom_bar() + 
+  labs(title = "Amount of Each Penguin Type by Island", 
+       x = "Island", 
+       y = "Number of Penguins", 
+       fill = "Species")
+  
+plot_2 <- penguins |> 
+  ggplot(aes(x = bill_len, y = flipper_len)) + 
+  geom_point() + 
+  labs(title = "Penguin Flipper Length in Relation to Bill Length", 
+       x = "Bill Length", 
+       y = "Flipper Length")
+
+plot_3 <- penguins |> 
+  ggplot(aes(x = sex, y = body_mass)) + 
+  geom_boxplot() + 
+  labs(title = "Relationship Between Sex and Body Mass of Penguins", 
+       x = "Sex", 
+       y = "Body Mass")
+
+plot_1 + plot_2 
+```
+
+## Code with patchwork {auto-animate="true"}
+
+``` {.r code-line-numbers="10"}
+(plot_1 + plot_2) / plot_3
+```
+```{r}
+(plot_1 + plot_2) / plot_3
+```
+
+## Combining Plots and Non-Plot Elements
+
+- Use wrap_elements() to combine non-graphical elements with plots 
+
+``` {r}
+library(gutenbergr)
+library(tidytext)
+
+pride <- gutenberg_download(1342)
+
+pride_tidy <- pride |>
+  mutate(line = row_number()) |>
+  unnest_tokens(word, text, token = "words") 
+
+smart_stopwords <- get_stopwords(source = "smart")
+bing <- get_sentiments(lexicon = "bing")
+
+plot_4 <- pride_tidy |> 
+  anti_join(smart_stopwords) |> 
+  left_join(bing) |> 
+  mutate(chap = line %% 40) |> 
+  group_by(chap) |> 
+  count(sentiment) |> 
+  pivot_wider(names_from = sentiment, values_from = n, values_fill = 0) |> 
+  mutate(avg_sent = positive - negative) |> 
+  ggplot(aes(x = chap, y = avg_sent)) + 
+  geom_col() + 
+  labs(x = "Chapter", 
+       y = "Average Sentiment")
+
+```
+
+```{r}
+plot_4 + wrap_elements(grid::textGrob("This is a graph \n of the bing sentiment throughout \n the course of Pride and Prejudice \n by Jane Austen"))
+```
+
+## Wrapping Plots 
+- We can use wrap_plots() to patch together a list of plots 
+
+```{r}
+plots <- c(plot_1, plot_2, plot_4, plot_1)
+
+wrap_plots(plots)
+
+```
+
+## Adjusting Spacing
+
+- Add space between your graphs with plot_spacer()
+
+```r
+plot_1 + plot_spacer() +  plot_3 
+```
+```{r}
+plot_1 + plot_spacer() +  plot_3 
+```
+
+## Theme
+
+- Change the theme of plots with '&'
+
+```r
+wrap_plots(plots) & theme_bw()
+```
+
+```{r}
+
+more_plots <- c(plot_1, plot_2)
+
+wrap_plots(more_plots) & theme_bw()
+
+```
+
+## Adding Labels 
+
+- Add labels to your patchwork plot with plot_annotation()
+
+```{r}
+(plot_1 | plot_3) + plot_annotation(title = "You can even give your new plot a title!", 
+                                    subtitle = "and a subtitle",
+                                    caption = "a caption, too")
+```
+
+## Overlaying Graphs
+- You can overlay graphs with insert_element()
+
+```{r}
+plot_4 + inset_element(plot_1, left = 0.5, bottom = 0.7, right = 1, top = 1)
+```
+
+
+## Manually Asjust Layout
+- Use plot_layout() to manually set the number of columns and height/width of graphs
+
+```{r}
+plot_1 + plot_2 + (plot_3 | plot_4) + plot_layout(ncol = 2, heights = c(2,1)) 
+```
+
+
+## Nesting and Combining Operations
+- Combinations of operations can patch together more complicated layouts 
+```r
+(plot_1 + {plot_2 + plot_3}) / plot_4
+```
+
+```{r}
+(plot_1 + {
+  plot_2 + 
+    plot_3
+}) / plot_4
+```
+
+
+## Summary 
+
+::: useful 
+- Choose placement of plots with '/', '+', '|', and more 
+:::
+
+::: {.fragment .fade-in}
+- Combine graphs and non-ggplot2 elements with wrap_element()
+:::
+
+::: {.fragment .fade-left}
+- Customize look
+  - wrap_plots(), plot_spacer(), plot_annotation()
+:::
+
+
+## End
+
+::: {style="margin-top: 150px; font-size: 2.5em; color: pink;"}
+Thank you for listening!
+::: 
+
+::: {style="text-align: center; margin-top: 1em"}
+[More about patchwork](https://patchwork.data-imaginist.com/){preview-link="true" style="text-align: center"}
+:::
+
+
