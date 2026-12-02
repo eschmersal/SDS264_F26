@@ -1,0 +1,65 @@
+[
+  {
+    "objectID": "maps.html",
+    "href": "maps.html",
+    "title": "Maps",
+    "section": "",
+    "text": "For my chloropleth maps, I used two different data sets. First, I used a dataset about births in the US by state, which I got from Kaggle at this link.\nThe second dataset that I got was also from Kaggle, about pet ownership in the US by state. I manipulated the data to make a new variable expressing whether each state preferred cats or dogs based on percentage ownership of cats and dogs in each state. I got this from this site on Kaggle.\nIf you’d like to see my source code, you can find it on my github at my GitHub.\n###Numeric Variable\nStatic Plot: For my static plot, I decided to map the average number of births by taking the mean number of births per state in 2016.\n\n\n\n\n\n\n\n\n\nFrom this plot, we can see that bigger states tend to have more births, which makes sense. We also can see that the East side of the US has more births typically than the North or the West (with the exception of California).\nInteractive Plot: For this plot, I’ve mapped the same thing that I did for the static plot (mapped the average number of births per state in 2016). However, you can now hover over each state to see the specific average number of births across education levels in each state.\n\n\n\n\n\n\nFrom this, we can glean similar information as from the other graph; however, we now can find specific numbers for each state. For example, California has almost 30,000 births on average across categories, while Vermont has only 320.\n###Categorical Variable\nStatic Plot:\nFor this plot, we examine whether each state prefers cats or dogs.\n\n\n\n\n\n\n\n\n\nWe gather from this plot that the vast majority of states prefer dogs on average, but a few states prefer cats, most of which are in the New England area.\nInteractive Plot:"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "Mini Project 1",
+    "section": "",
+    "text": "The Odyssey by Homer is one of the most renowned classic works of literature to date. This work has numerous translations, each with its own strengths and weaknesses. The art of translation is a delicate craft, with many factors in play, especially when it comes to poetry. One must consider the literal meaning of the words, as well as the flow and atmosphere of the text as a whole. With this in mind, I chose to analyze the works of two different translators: Alexander Pope and Samuel Butler. I found their translations of The Odyssey on Project Gutenberg."
+  },
+  {
+    "objectID": "about.html#introduction",
+    "href": "about.html#introduction",
+    "title": "Mini Project 1",
+    "section": "",
+    "text": "The Odyssey by Homer is one of the most renowned classic works of literature to date. This work has numerous translations, each with its own strengths and weaknesses. The art of translation is a delicate craft, with many factors in play, especially when it comes to poetry. One must consider the literal meaning of the words, as well as the flow and atmosphere of the text as a whole. With this in mind, I chose to analyze the works of two different translators: Alexander Pope and Samuel Butler. I found their translations of The Odyssey on Project Gutenberg."
+  },
+  {
+    "objectID": "about.html#themes-and-common-words",
+    "href": "about.html#themes-and-common-words",
+    "title": "Mini Project 1",
+    "section": "Themes and Common Words",
+    "text": "Themes and Common Words\nWe first seek to explore the themes found in The Odyssey, and to see if our two translators prioritized the same themes. We can tell right away that Pope writes with an older style of English, since I had to remove words such as “thou” and “thee” that weren’t included in the list of smart stopwords that I used.\n\n\n\n\n\n\n\n\n\nCaption : Common words in The Odyssey by Translator. This graph is a column graph showing the number of occurences of common words in the odyssey, and is filled/colored based on the translator. The least common word is “soul”, with about 150 occurences in the Pope translation, and the most common is “Ulysses”, with over 1000 occurences between both translations (about 250 for Pope and 800 for Butler). This graph demonstrates the differences in focus of the two translations; Butler focuses on humans and the worldy, while Pope looks more at the otherworldly and poetic themes.\nLooking at the top 10 most common words in The Odyssey from each translation, we find that Butler appears to focus more on the people found in The Odyssey, as three of the top ten words from the Butler translation were “Ulysses” (another way of writing Odysseus), “suitors”, and “Telemachus” (Odysseus’ son). However, the Pope translation appears to put more emphasis on the poetic elements and themes of The Odyssey, with the top ten words from his translation including “heaven”, “care”, and “soul”. Thus we can already see a marked difference between Pope and Butler’s translations."
+  },
+  {
+    "objectID": "about.html#sentiments-found-in-each-book",
+    "href": "about.html#sentiments-found-in-each-book",
+    "title": "Mini Project 1",
+    "section": "Sentiments Found in Each Book",
+    "text": "Sentiments Found in Each Book\nNext, we use bing sentiments to observe the sentiments over time in each translation of the Odyssey to check if both translations share the same trends in sentiment.\n\n\n\n\n\n\n\n\n\nThis plot demonstrating bing sentiment tells us that the general trend of positive and negative sentiment remains the same regardless of translation, with a few notable differences. The Pope translation’s negative passages are much more negative than the Butler translation’s, and the Pope translation’s positive passages are slightly more positive than those of the Butler translation. We can also see that the Pope translation of The Odyssey is longer than Butler’s version."
+  },
+  {
+    "objectID": "about.html#correlation-between-words",
+    "href": "about.html#correlation-between-words",
+    "title": "Mini Project 1",
+    "section": "Correlation Between Words",
+    "text": "Correlation Between Words\nNext, we examine the differences in translation by looking at two words each in the top ten words for each translator, and which words they’re the most correlated with. I selected “home” and “telemachus” from the Butler translation, and “gods” and “heaven” from the Pope translation. I picked these words because they represent significant themes from The Odyssey.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFrom these two graphs, we can see the most prominent difference in the word “heaven”. In the Pope translation, “heaven” has a strong correlation with positive and neutral words such as “sweet” and “wait”, while in the Butler translation “heaven” is associated with words such as “groaning” and “bad”, which have a negative connotation. So the themes in The Odyssey are represented differently across translations."
+  },
+  {
+    "objectID": "about.html#appearances-of-themes-and-characters",
+    "href": "about.html#appearances-of-themes-and-characters",
+    "title": "Mini Project 1",
+    "section": "Appearances of Themes and Characters",
+    "text": "Appearances of Themes and Characters\nFinally, we analyze where in the book certain themes and characters appeared the most, to see if there is any variation between translations.\nFirst, we consider the word “son”, which was a common word in Butler’s Odyssey. We then filter to only include the lines with “son” or “sons” or “son’s”, and then find the divide the mean line number and divide it by the maximum line number to find when in the book the word appears the most.\n\n\n# A tibble: 2 × 2\n  translator  mean\n  &lt;chr&gt;      &lt;dbl&gt;\n1 Butler     0.500\n2 Pope       0.671\n\n\nSo we can see that the Pope translation discusses sons more often later in The Odyssey as compared to Butler.\nNext, we examine the appearances of the popular character Circe. We find the lines that she appears in first in the Pope text:\nAnd then in the Butler text:\nWe can see that Circe appears much more in the Butler translation, and that she is described as a goddess in the Butler translation, whereas Pope presents her as “the daughter of the Day”.\nNow we look at the length of lines in the Butler and Pope translations.\nWe can see from this that Butler has a much higher average length of lines, which suggests that he is more verbose than Pope. Thus we conjecture that even then flow and length of the text differs based on the translation.\nFinally, we examine the number of times each translator writes about “home”. The idea of home is an important theme in The Odyssey, so the way the translator approaches this theme can demonstrate their approach to the text as a whole.\nThis table shows how many times each translator wrote about “home” or “homeward” or another similar word (not including “Homer”). Thus Butler wrote about the idea of “home” much more than Pope did. So we can gather that Butler cared about this theme a lot more, whereas Pope may have translated these words differently to something that conveys a slightly different meaning."
+  },
+  {
+    "objectID": "about.html#conclusion",
+    "href": "about.html#conclusion",
+    "title": "Mini Project 1",
+    "section": "Conclusion",
+    "text": "Conclusion\nOverall, we can see that there are a significant number of differences between translations of the Odyssey, from the appearance and description of themes to the sentiment portrayed throughout the text. So the translation of a text can play a pivotal role in how we perceive and understand a text, and in the messages we take away from it."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Emily Schmersal",
+    "section": "",
+    "text": "Hi! My name is Emily Schmersal, and I’m a junior at St Olaf (class of 2028). I’m a Math and Computer Science major. Outside of school, I love to crochet, read, play board games and card games, and play ultimate frisbee.\nHere are some fun facts about me:\n\nMy favorite color is pink\nMy favorite candy is dark chocolate, especially with mint\nI have no wisdom teeth, and I never have\nI have two younger brothers and two dogs\nI’ve never broken a bone"
+  }
+]

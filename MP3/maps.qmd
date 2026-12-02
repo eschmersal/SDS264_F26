@@ -1,0 +1,236 @@
+---
+title: "Maps"
+---
+
+For my chloropleth maps, I used two different data sets. First, I used a dataset about births in the US by state, which I got [from Kaggle at this link](https://www.kaggle.com/datasets/danbraswell/temporary-us-births?resource=download).
+
+The second dataset that I got was also from Kaggle, about pet ownership in the US by state. I manipulated the data to make a new variable expressing whether each state preferred cats or dogs based on percentage ownership of cats and dogs in each state. I got this from [this site on Kaggle](https://www.kaggle.com/datasets/adwaitpurao/cats-and-dogs-dataset-of-usa).
+
+If you'd like to see my source code, you can find it on my github at [my GitHub](https://github.com/eschmersal/SDS264_F26/tree/main/MP3).
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+#read in libraries and first data 
+library(readr)
+library(tidyverse)
+us_births <- read_csv("us_births_2016_2021.csv")
+
+#get sf and polygon data for maps 
+library(sf)
+states_sf <- 
+  read_sf("https://rstudio.github.io/leaflet/json/us-states.geojson") |>
+  select(name, geometry)
+
+library(maps)
+states_polygon <- as_tibble(map_data("state")) |>
+  select(region, group, order, lat, long)
+
+
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+#fix the state names on all data sets so that they can be properly joined and used 
+states_polygon <- states_polygon |> 
+  mutate(state = str_replace_all(str_to_lower(region), " ", "")) |> 
+  select(-region)
+
+states_sf <- states_sf |> 
+  mutate(state = str_replace_all(str_to_lower(name), " ", "")) |> 
+  select(-name) |> 
+  filter(!state %in% c("puertorico", "districtofcolumbia"))
+
+us_births <- us_births |> 
+  mutate(State = str_squish(str_to_lower(State)), 
+         State = str_replace_all(State, " ", "")) |> 
+  rename(state = State) |> 
+  group_by(state) |> 
+  filter(Year == "2016") |> 
+  summarize(avg_birth = mean(`Number of Births`))
+
+#read in the second data set 
+pets <- read_csv("pets.csv")
+#fix pets to be more easily joined with the others, and make categorical variable 
+pets <- pets |> 
+  mutate(Location = str_squish(str_to_lower(Location)), 
+         Location = str_replace_all(Location, " ", "")) |> 
+  rename(state = Location) |> 
+  mutate(dog_cat = `Percentage of Dog Owners` - `Percentage of Cat Owners`, 
+         dc = ifelse(dog_cat > 0, "dog", "cat"))
+
+```
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false 
+
+#make the births data set by state 
+births_all <- left_join(us_births, states_polygon) |> 
+  filter(!state %in% c("alaska", "hawaii"))
+
+#join the pets data set with state shapes, without alaska and hawaii
+pets_all <- left_join(pets, states_polygon) |> 
+  filter(!state %in% c("alaska", "hawaii"))
+
+# Merge with states_polygon to form set for static maps (static)
+birth_static <- births_all |> 
+  left_join(states_polygon)
+
+pets_static <- pets_all |> 
+  left_join(states_polygon)
+
+# Merge with states_sf for dynamic map
+birth_dynamic <- left_join(states_sf, births_all) |> 
+  filter(!state %in% c("alaska", "hawaii"))
+
+pets_dynamic <- left_join(states_sf, pets_all) |> 
+  filter(!state %in% c("alaska", "hawaii"))
+
+
+```
+
+###Numeric Variable
+
+Static Plot: For my static plot, I decided to map the average number of births by taking the mean number of births per state in 2016.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false 
+
+library(viridis)
+
+birth_static |>
+  ggplot(mapping = aes(x = long, 
+                       y = lat, 
+                       group = group)) + 
+    geom_polygon(aes(fill = avg_birth), color = "black")  + 
+  scale_fill_viridis_c()
+
+
+```
+
+From this plot, we can see that bigger states tend to have more births, which makes sense. We also can see that the East side of the US has more births typically than the North or the West (with the exception of California).
+
+Interactive Plot: For this plot, I've mapped the same thing that I did for the static plot (mapped the average number of births per state in 2016). However, you can now hover over each state to see the specific average number of births across education levels in each state.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false 
+
+#add more libraries to make the map
+library(leaflet)
+library(htmltools)
+library(glue)
+
+# Create our own category bins for population densities
+#   and assign the yellow-orange-red color palette
+bins <- c(0, 1500, 3000, 4500, 6000, 7500, Inf)
+pal <- colorBin("YlOrRd", domain = birth_dynamic$avg_birth, bins = bins)
+
+
+#make the labels to show on the states
+us_birth_label <- birth_dynamic |>
+  mutate( 
+    labels = str_c(state, ": ", avg_birth, " births in 2016"))
+
+#apply the labels 
+labels <- lapply(us_birth_label$labels, HTML)
+
+#make the leaflet plot 
+leaflet(birth_dynamic) |>
+  setView(-96, 37.8, 4) |>
+  addTiles() |>
+  addPolygons(
+    fillColor = ~pal(avg_birth),
+    weight = 2,
+    opacity = 1,
+    color = "white",
+    dashArray = "3",
+    fillOpacity = 0.7,
+    highlightOptions = highlightOptions(
+      weight = 5,
+      color = "#666",
+      dashArray = "",
+      fillOpacity = 0.7,
+      bringToFront = TRUE),
+    label = labels,
+    labelOptions = labelOptions(
+      style = list("font-weight" = "normal", padding = "3px 8px"),
+      textsize = "15px",
+      direction = "auto")) |>
+  addLegend(pal = pal, values = ~avg_birth, opacity = 0.7, title = NULL,
+    position = "bottomright")
+```
+
+From this, we can glean similar information as from the other graph; however, we now can find specific numbers for each state. For example, California has almost 30,000 births on average across categories, while Vermont has only 320.
+
+###Categorical Variable
+
+Static Plot:
+
+For this plot, we examine whether each state prefers cats or dogs.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+#make the static mapping 
+pets_static |>
+  ggplot(mapping = aes(x = long, y = lat, group = group)) + 
+    geom_polygon(aes(fill = dc), color = "black") 
+```
+
+We gather from this plot that the vast majority of states prefer dogs on average, but a few states prefer cats, most of which are in the New England area.
+
+Interactive Plot:
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+#make a color palette for the plot 
+pal <- colorFactor(c("lavender", "orchid3"), domain = pets_dynamic$dc)
+
+#make the labels 
+pet_l <- pets_dynamic |>
+  mutate(labels = str_c(state, ": ", dc))
+
+#apply the labels 
+labels <- lapply(pet_l$labels, HTML)
+
+#make the leaflet 
+leaflet(pets_dynamic) |>
+  setView(-96, 37.8, 4) |>
+  addTiles() |>
+  addPolygons(
+    fillColor = ~pal(dc),
+    weight = 2,
+    opacity = 1,
+    color = "white",
+    dashArray = "3",
+    fillOpacity = 0.7,
+    highlightOptions = highlightOptions(
+      weight = 5,
+      color = "#666",
+      dashArray = "",
+      fillOpacity = 0.7,
+      bringToFront = TRUE),
+    label = labels,
+    labelOptions = labelOptions(
+      style = list("font-weight" = "normal", padding = "3px 8px"),
+      textsize = "15px",
+      direction = "auto")) |>
+  addLegend(pal = pal, values = ~dc, opacity = 0.7, title = NULL,
+    position = "bottomright")
+```

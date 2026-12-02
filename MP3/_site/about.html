@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>About – MP3</title>
+<title>Mini Project 1 – Emily Schmersal</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,41 +22,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -77,7 +42,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-684ca1f3f030ef1e499f97edf439928b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -118,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">MP3</span>
+    <span class="navbar-title">Emily Schmersal</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -133,7 +98,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./about.html" aria-current="page"> 
-<span class="menu-text">About</span></a>
+<span class="menu-text">Mini Project 1</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./maps.html"> 
+<span class="menu-text">maps</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -146,15 +115,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#themes-and-common-words" id="toc-themes-and-common-words" class="nav-link" data-scroll-target="#themes-and-common-words">Themes and Common Words</a></li>
+  <li><a href="#sentiments-found-in-each-book" id="toc-sentiments-found-in-each-book" class="nav-link" data-scroll-target="#sentiments-found-in-each-book">Sentiments Found in Each Book</a></li>
+  <li><a href="#correlation-between-words" id="toc-correlation-between-words" class="nav-link" data-scroll-target="#correlation-between-words">Correlation Between Words</a></li>
+  <li><a href="#appearances-of-themes-and-characters" id="toc-appearances-of-themes-and-characters" class="nav-link" data-scroll-target="#appearances-of-themes-and-characters">Appearances of Themes and Characters</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">About</h1>
+<h1 class="title">Mini Project 1</h1>
 </div>
 
 
@@ -171,15 +151,90 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>About this site</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>The Odyssey by Homer is one of the most renowned classic works of literature to date. This work has numerous translations, each with its own strengths and weaknesses. The art of translation is a delicate craft, with many factors in play, especially when it comes to poetry. One must consider the literal meaning of the words, as well as the flow and atmosphere of the text as a whole. With this in mind, I chose to analyze the works of two different translators: Alexander Pope and Samuel Butler. I found their translations of The Odyssey on Project Gutenberg.</p>
+</section>
+<section id="themes-and-common-words" class="level2">
+<h2 class="anchored" data-anchor-id="themes-and-common-words">Themes and Common Words</h2>
+<p>We first seek to explore the themes found in The Odyssey, and to see if our two translators prioritized the same themes. We can tell right away that Pope writes with an older style of English, since I had to remove words such as “thou” and “thee” that weren’t included in the list of smart stopwords that I used.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="about_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Caption : Common words in The Odyssey by Translator. This graph is a column graph showing the number of occurences of common words in the odyssey, and is filled/colored based on the translator. The least common word is “soul”, with about 150 occurences in the Pope translation, and the most common is “Ulysses”, with over 1000 occurences between both translations (about 250 for Pope and 800 for Butler). This graph demonstrates the differences in focus of the two translations; Butler focuses on humans and the worldy, while Pope looks more at the otherworldly and poetic themes.</p>
+<p>Looking at the top 10 most common words in The Odyssey from each translation, we find that Butler appears to focus more on the people found in The Odyssey, as three of the top ten words from the Butler translation were “Ulysses” (another way of writing Odysseus), “suitors”, and “Telemachus” (Odysseus’ son). However, the Pope translation appears to put more emphasis on the poetic elements and themes of The Odyssey, with the top ten words from his translation including “heaven”, “care”, and “soul”. Thus we can already see a marked difference between Pope and Butler’s translations.</p>
+</section>
+<section id="sentiments-found-in-each-book" class="level2">
+<h2 class="anchored" data-anchor-id="sentiments-found-in-each-book">Sentiments Found in Each Book</h2>
+<p>Next, we use bing sentiments to observe the sentiments over time in each translation of the Odyssey to check if both translations share the same trends in sentiment.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="about_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>This plot demonstrating bing sentiment tells us that the general trend of positive and negative sentiment remains the same regardless of translation, with a few notable differences. The Pope translation’s negative passages are much more negative than the Butler translation’s, and the Pope translation’s positive passages are slightly more positive than those of the Butler translation. We can also see that the Pope translation of The Odyssey is longer than Butler’s version.</p>
+</section>
+<section id="correlation-between-words" class="level2">
+<h2 class="anchored" data-anchor-id="correlation-between-words">Correlation Between Words</h2>
+<p>Next, we examine the differences in translation by looking at two words each in the top ten words for each translator, and which words they’re the most correlated with. I selected “home” and “telemachus” from the Butler translation, and “gods” and “heaven” from the Pope translation. I picked these words because they represent significant themes from The Odyssey.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="about_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="about_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>From these two graphs, we can see the most prominent difference in the word “heaven”. In the Pope translation, “heaven” has a strong correlation with positive and neutral words such as “sweet” and “wait”, while in the Butler translation “heaven” is associated with words such as “groaning” and “bad”, which have a negative connotation. So the themes in The Odyssey are represented differently across translations.</p>
+</section>
+<section id="appearances-of-themes-and-characters" class="level2">
+<h2 class="anchored" data-anchor-id="appearances-of-themes-and-characters">Appearances of Themes and Characters</h2>
+<p>Finally, we analyze where in the book certain themes and characters appeared the most, to see if there is any variation between translations.</p>
+<p>First, we consider the word “son”, which was a common word in Butler’s Odyssey. We then filter to only include the lines with “son” or “sons” or “son’s”, and then find the divide the mean line number and divide it by the maximum line number to find when in the book the word appears the most.</p>
+<div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 2</code></pre>
+<pre><code># A tibble: 2 × 2
+  translator  mean
+  &lt;chr&gt;      &lt;dbl&gt;
+1 Butler     0.500
+2 Pope       0.671</code></pre>
 </div>
 </div>
+<p>So we can see that the Pope translation discusses sons more often later in The Odyssey as compared to Butler.</p>
+<p>Next, we examine the appearances of the popular character Circe. We find the lines that she appears in first in the Pope text:</p>
+<p>And then in the Butler text:</p>
+<p>We can see that Circe appears much more in the Butler translation, and that she is described as a goddess in the Butler translation, whereas Pope presents her as “the daughter of the Day”.</p>
+<p>Now we look at the length of lines in the Butler and Pope translations.</p>
+<p>We can see from this that Butler has a much higher average length of lines, which suggests that he is more verbose than Pope. Thus we conjecture that even then flow and length of the text differs based on the translation.</p>
+<p>Finally, we examine the number of times each translator writes about “home”. The idea of home is an important theme in The Odyssey, so the way the translator approaches this theme can demonstrate their approach to the text as a whole.</p>
+<p>This table shows how many times each translator wrote about “home” or “homeward” or another similar word (not including “Homer”). Thus Butler wrote about the idea of “home” much more than Pope did. So we can gather that Butler cared about this theme a lot more, whereas Pope may have translated these words differently to something that conveys a slightly different meaning.</p>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>Overall, we can see that there are a significant number of differences between translations of the Odyssey, from the appearance and description of themes to the sentiment portrayed throughout the text. So the translation of a text can play a pivotal role in how we perceive and understand a text, and in the messages we take away from it.</p>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

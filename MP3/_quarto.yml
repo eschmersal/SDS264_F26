@@ -1,21 +1,25 @@
 project:
   type: website
+  output-dir: docs
 
 website:
-  title: "MP3"
+  title: "Emily Schmersal"
   navbar:
+    background: orchid
+    foreground: lavender
     left:
       - href: index.qmd
         text: Home
       - about.qmd
+      - maps.qmd
 
 format:
   html:
     theme:
-      - cosmo
-      - brand
+      - sketchy
     css: styles.css
     toc: true
+    
 
 editor: visual
 

@@ -1,9 +1,251 @@
 ---
-title: "About"
+title: "Mini Project 1"
 ---
 
-About this site
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+
+library(tidyverse)
+library(rvest)
+library(dplyr)
+library(gutenbergr)
+library(tidytext)
+library(ggraph)
+library(igraph)
+library(widyr)
+```
+
+## Introduction
+
+The Odyssey by Homer is one of the most renowned classic works of literature to date. This work has numerous translations, each with its own strengths and weaknesses. The art of translation is a delicate craft, with many factors in play, especially when it comes to poetry. One must consider the literal meaning of the words, as well as the flow and atmosphere of the text as a whole. With this in mind, I chose to analyze the works of two different translators: Alexander Pope and Samuel Butler. I found their translations of The Odyssey on Project Gutenberg.
 
 ```{r}
-1 + 1
+#| echo: false
+#| message: false
+
+
+smart_stopwords <- get_stopwords(source = "smart")
+bing <- get_sentiments(lexicon = "bing")
+
+all_books_tidy <- read_csv("/Users/emilyschmersal/SDS_264_F26/all_books_tidy.csv")
+
 ```
+
+## Themes and Common Words
+
+We first seek to explore the themes found in The Odyssey, and to see if our two translators prioritized the same themes. We can tell right away that Pope writes with an older style of English, since I had to remove words such as "thou" and "thee" that weren't included in the list of smart stopwords that I used.
+
+```{r}
+#| echo: false
+#| message: false
+#remove common words without much meaning (stopwords), as well as thy and thou 
+#then find the 10 most common words in each book 
+all_books_tidy |> 
+  anti_join(smart_stopwords) |> 
+  filter(word != "thy", 
+         word != "thou", 
+         word != "thee", 
+         word != "o’er") |> #remove more common words
+  group_by(translator) |> 
+  count(word, sort = TRUE) |>
+  slice_max(n, n=10) |> 
+  ungroup() |> 
+  
+  #make a ggplot to show the common words by translator and book 
+  ggplot(aes(x = fct_reorder(word,n), y = n, fill = translator)) + 
+  geom_col() + 
+  coord_flip() + 
+  labs(y = "Word",
+       x = "Number of Occurences", 
+       title = "Most Common Words in The Odyssey by Translator", 
+       fill = "Translator")
+```
+
+Caption : Common words in The Odyssey by Translator. This graph is a column graph showing the number of occurences of common words in the odyssey, and is filled/colored based on the translator. The least common word is "soul", with about 150 occurences in the Pope translation, and the most common is "Ulysses", with over 1000 occurences between both translations (about 250 for Pope and 800 for Butler). This graph demonstrates the differences in focus of the two translations; Butler focuses on humans and the worldy, while Pope looks more at the otherworldly and poetic themes.
+
+Looking at the top 10 most common words in The Odyssey from each translation, we find that Butler appears to focus more on the people found in The Odyssey, as three of the top ten words from the Butler translation were "Ulysses" (another way of writing Odysseus), "suitors", and "Telemachus" (Odysseus' son). However, the Pope translation appears to put more emphasis on the poetic elements and themes of The Odyssey, with the top ten words from his translation including "heaven", "care", and "soul". Thus we can already see a marked difference between Pope and Butler's translations.
+
+## Sentiments Found in Each Book
+
+Next, we use bing sentiments to observe the sentiments over time in each translation of the Odyssey to check if both translations share the same trends in sentiment.
+
+```{r}
+#| echo: false
+#| warning : false
+
+#join our data with bing sentiments, then find the two versions of the odyssey and plot the sentiment over time 
+all_books_tidy |> 
+  inner_join(bing) |>
+  count(translator, index = line %/% 300, sentiment) |>
+  #approximate one book/chapter every 300 lines
+  pivot_wider(names_from = sentiment, values_from = n, values_fill = 0) |> #make columns positive and negative, and the value is the number of occurences of that sentiment per section 
+  mutate(sentiment = positive - negative) |> #make sentiment 
+  ggplot(aes(x = index, 
+             y = sentiment, 
+             fill = translator)) +
+    geom_col(show.legend = FALSE) +
+    facet_wrap(~translator, scales = "free_x") +
+  labs(x = "Chapter", #I named it chapter even though there aren't really chapters to avoid confusion 
+       y = "Net Sentiment", 
+       title = "Bing Sentiment Throughout 
+                The Odyssey by Translator", 
+       fill = "Translator")
+```
+
+This plot demonstrating bing sentiment tells us that the general trend of positive and negative sentiment remains the same regardless of translation, with a few notable differences. The Pope translation's negative passages are much more negative than the Butler translation's, and the Pope translation's positive passages are slightly more positive than those of the Butler translation. We can also see that the Pope translation of The Odyssey is longer than Butler's version.
+
+## Correlation Between Words
+
+Next, we examine the differences in translation by looking at two words each in the top ten words for each translator, and which words they're the most correlated with. I selected "home" and "telemachus" from the Butler translation, and "gods" and "heaven" from the Pope translation. I picked these words because they represent significant themes from The Odyssey.
+
+```{r}
+#| echo: false
+#| message: false
+odyssey_words_pope <- all_books_tidy |>
+  filter(translator == "Pope") |> 
+  anti_join(stop_words) |> 
+  mutate(section = line %% 100) |> 
+  filter(!word %in% c("thee", "thy", "thou")) |> 
+  filter(!is.na(word)) |> 
+  group_by(word) |>
+  filter(n() >= 10) |>
+  pairwise_cor(word, section, sort = TRUE)
+
+odyssey_words_butler <- all_books_tidy |>
+  filter(translator == "Butler") |> 
+  anti_join(stop_words) |> 
+  mutate(section = line %% 100) |> 
+  filter(!word %in% c("thee", "thy", "thou")) |> 
+  filter(!is.na(word)) |> 
+  group_by(word) |>
+  filter(n() >= 10) |>
+  pairwise_cor(word, section, sort = TRUE)
+
+
+```
+
+```{r}
+#| echo: false
+odyssey_words_pope |>
+  #look only at 4 interesting words 
+  filter(item1 %in% c("home", "gods", "telemachus", "heaven")) |>
+  #use this correlation to get a good number of words in the graph 
+  filter(correlation > .235) |>
+  graph_from_data_frame() |>
+  ggraph(layout = "fr") +
+    geom_edge_link(aes(edge_alpha = correlation), #the thickness of                                                   the edge is the                                                     correlation
+                   show.legend = FALSE) + #don't show line thickness                                           legend
+    geom_node_point(color = "pink", size = 4) +
+    geom_node_text(aes(label = name), repel = TRUE) + 
+    labs(title = "Correlation Between Words in Pope's Odyssey")
+```
+
+```{r}
+#| echo: false
+odyssey_words_butler |>
+  #look only at 4 interesting words 
+  filter(item1 %in% c("heaven", "gods", "telemachus", "home")) |>
+  #using a correlation with a decent number of words left 
+  filter(correlation > .19) |>
+  #make a graph with correlations using the new data frame 
+  graph_from_data_frame() |>
+  ggraph(layout = "fr") + #use a free layout so it looks right 
+    geom_edge_link(aes(edge_alpha = correlation), #the thickness of                                                   the edge is the                                                     correlation
+                   show.legend = FALSE) + #don't show line thickness                                           legend 
+    geom_node_point(color = "pink", size = 4) +
+    geom_node_text(aes(label = name), repel = TRUE) +
+  labs(title = "Correlation Between Words in Butler's Odyssey")
+```
+
+From these two graphs, we can see the most prominent difference in the word "heaven". In the Pope translation, "heaven" has a strong correlation with positive and neutral words such as "sweet" and "wait", while in the Butler translation "heaven" is associated with words such as "groaning" and "bad", which have a negative connotation. So the themes in The Odyssey are represented differently across translations.
+
+## Appearances of Themes and Characters
+
+Finally, we analyze where in the book certain themes and characters appeared the most, to see if there is any variation between translations.
+
+First, we consider the word "son", which was a common word in Butler's Odyssey. We then filter to only include the lines with "son" or "sons" or "son's", and then find the divide the mean line number and divide it by the maximum line number to find when in the book the word appears the most.
+
+```{r}
+#| echo: false
+#check for all occurrences of variations on the word "son", and see where in the book it appeared the most (on average)
+all_books_tidy |> 
+filter(str_detect(word,"^son?s$")) |> #regular expression 1, str function 1 - find the occurences of forms of "son" 
+  group_by(translator) |> 
+  summarize(mean = mean(line) / max(line))
+```
+
+So we can see that the Pope translation discusses sons more often later in The Odyssey as compared to Butler.
+
+Next, we examine the appearances of the popular character Circe. We find the lines that she appears in first in the Pope text:
+
+```{r}
+#| echo: false
+#make a tibble with lines from the Odyssey - pope and find where circe appears
+#odyssey_bigger_pope <- all_books |>
+#  mutate(line = row_number()) |> 
+#  filter(gutenberg_id == 3160)
+
+#str 2, reg expression 2 - find the lines with Circe or circe
+#  str_subset(odyssey_bigger_pope$text, "(C|c)irce")
+
+```
+
+And then in the Butler text:
+
+```{r}
+#| echo: false
+#make a tibble with lines from the Odyssey - butler and find where circe appears
+#odyssey_bigger_butler <- all_books |>
+#  mutate(line = row_number()) |> 
+#  filter(gutenberg_id == 1727)
+
+
+#str 3, reg expression 3 - find the lines with Circe or circe 
+#  str_subset(odyssey_bigger_butler$text, "(C|c)irce")
+```
+
+We can see that Circe appears much more in the Butler translation, and that she is described as a goddess in the Butler translation, whereas Pope presents her as "the daughter of the Day".
+
+Now we look at the length of lines in the Butler and Pope translations.
+
+```{r}
+#| echo: false
+#make a new tibble with the lines from both works
+#all_bigger <- gutenberg_download(c(1727, 3160)) |> 
+#  mutate(line = row_number(), 
+         #str 4; count the number of words on each line 
+#         line_len = str_count(text)) |> 
+  #label by translator to improve readability
+#  mutate(translator = ifelse(gutenberg_id == 1727, 
+#                             "Butler", "Pope"))  
+
+#all_bigger |> 
+#  group_by(translator) |> 
+  #count the mean length of line by translator
+#  summarize(mean_line_len = mean(line_len)) 
+  
+```
+
+We can see from this that Butler has a much higher average length of lines, which suggests that he is more verbose than Pope. Thus we conjecture that even then flow and length of the text differs based on the translation.
+
+Finally, we examine the number of times each translator writes about "home". The idea of home is an important theme in The Odyssey, so the way the translator approaches this theme can demonstrate their approach to the text as a whole.
+
+```{r}
+#| echo: false
+#all_bigger |> 
+  #look for lines with home, homeward, etc, but not homer 
+  #str function 4 and 5, regular expression 3
+#  filter(str_detect(str_to_lower(text), " home[^r]")) |> 
+#  group_by(translator) |> 
+  #count how many lines each translator mentions it in
+#  summarize(total_occurences = n())
+  
+```
+
+This table shows how many times each translator wrote about "home" or "homeward" or another similar word (not including "Homer"). Thus Butler wrote about the idea of "home" much more than Pope did. So we can gather that Butler cared about this theme a lot more, whereas Pope may have translated these words differently to something that conveys a slightly different meaning.
+
+## Conclusion
+
+Overall, we can see that there are a significant number of differences between translations of the Odyssey, from the appearance and description of themes to the sentiment portrayed throughout the text. So the translation of a text can play a pivotal role in how we perceive and understand a text, and in the messages we take away from it.

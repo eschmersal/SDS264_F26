@@ -1,11 +1,25 @@
 ---
-title: "MP3"
+title: "Emily Schmersal"
+image: emily.jpg
+about: 
+  template: trestles
+  image-shape: round
+  links: 
+    - text: GitHub
+      href: https://github.com/eschmersal/SDS264_F26/tree/main/MP3
+      target: _blank
 ---
 
-This is a Quarto website.
+Hi! My name is Emily Schmersal, and I'm a junior at St Olaf (class of 2028). I'm a Math and Computer Science major. Outside of school, I love to crochet, read, play board games and card games, and play ultimate frisbee.
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+Here are some fun facts about me:
 
-```{r}
-1 + 1
-```
+- My favorite color is pink
+
+- My favorite candy is dark chocolate, especially with mint
+
+- I have no wisdom teeth, and I never have
+
+- I have two younger brothers and two dogs
+
+- I've never broken a bone
