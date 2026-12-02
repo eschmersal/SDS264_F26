@@ -7,6 +7,13 @@
     "text": "For my chloropleth maps, I used two different data sets. First, I used a dataset about births in the US by state, which I got from Kaggle at this link.\nThe second dataset that I got was also from Kaggle, about pet ownership in the US by state. I manipulated the data to make a new variable expressing whether each state preferred cats or dogs based on percentage ownership of cats and dogs in each state. I got this from this site on Kaggle.\nIf you’d like to see my source code, you can find it on my github at my GitHub.\n###Numeric Variable\nStatic Plot: For my static plot, I decided to map the average number of births by taking the mean number of births per state in 2016.\n\n\n\n\n\n\n\n\n\nFrom this plot, we can see that bigger states tend to have more births, which makes sense. We also can see that the East side of the US has more births typically than the North or the West (with the exception of California).\nInteractive Plot: For this plot, I’ve mapped the same thing that I did for the static plot (mapped the average number of births per state in 2016). However, you can now hover over each state to see the specific average number of births across education levels in each state.\n\n\n\n\n\n\nFrom this, we can glean similar information as from the other graph; however, we now can find specific numbers for each state. For example, California has almost 30,000 births on average across categories, while Vermont has only 320.\n###Categorical Variable\nStatic Plot:\nFor this plot, we examine whether each state prefers cats or dogs.\n\n\n\n\n\n\n\n\n\nWe gather from this plot that the vast majority of states prefer dogs on average, but a few states prefer cats, most of which are in the New England area.\nInteractive Plot:"
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Emily Schmersal",
+    "section": "",
+    "text": "Hi! My name is Emily Schmersal, and I’m a junior at St Olaf (class of 2028). I’m a Math and Computer Science major. Outside of school, I love to crochet, read, play board games and card games, and play ultimate frisbee.\nHere are some fun facts about me:\n\nMy favorite color is pink\nMy favorite candy is dark chocolate, especially with mint\nI have no wisdom teeth, and I never have\nI have two younger brothers and two dogs\nI’ve never broken a bone"
+  },
+  {
     "objectID": "about.html",
     "href": "about.html",
     "title": "Mini Project 1",
@@ -54,12 +61,5 @@
     "title": "Mini Project 1",
     "section": "Conclusion",
     "text": "Conclusion\nOverall, we can see that there are a significant number of differences between translations of the Odyssey, from the appearance and description of themes to the sentiment portrayed throughout the text. So the translation of a text can play a pivotal role in how we perceive and understand a text, and in the messages we take away from it."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Emily Schmersal",
-    "section": "",
-    "text": "Hi! My name is Emily Schmersal, and I’m a junior at St Olaf (class of 2028). I’m a Math and Computer Science major. Outside of school, I love to crochet, read, play board games and card games, and play ultimate frisbee.\nHere are some fun facts about me:\n\nMy favorite color is pink\nMy favorite candy is dark chocolate, especially with mint\nI have no wisdom teeth, and I never have\nI have two younger brothers and two dogs\nI’ve never broken a bone"
   }
 ]
